@@ -1,0 +1,15 @@
+{
+  "name": "cleankart-refactoring-lab",
+  "version": "1.0.0",
+  "description": "Iterative refactoring of a shopping cart system with Strategy, Observer, and Builder patterns",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "start:web": "node server.js",
+    "run:v0": "node src/iterations/v0_messy.js",
+    "run:v1": "node src/iterations/v1_refactored.js",
+    "run:v2": "node src/iterations/v2_strategy.js",
+    "run:v3": "node src/iterations/v3_patterns.js"
+  },
+  "license": "MIT"
+}

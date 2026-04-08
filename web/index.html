@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CleanKart Browser Runner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg-1: #f4f1ea;
+        --bg-2: #dbe6d3;
+        --ink: #1f2a1f;
+        --panel: #ffffffcc;
+        --accent: #115e3b;
+        --accent-2: #d97706;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: 'Space Grotesk', sans-serif;
+        color: var(--ink);
+        background: radial-gradient(circle at 20% 20%, #fff6de 0%, transparent 45%),
+          radial-gradient(circle at 80% 10%, #dff4e3 0%, transparent 40%),
+          linear-gradient(135deg, var(--bg-1), var(--bg-2));
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+
+      .card {
+        width: min(900px, 100%);
+        background: var(--panel);
+        border: 1px solid #1f2a1f22;
+        border-radius: 18px;
+        box-shadow: 0 18px 45px #1f2a1f22;
+        overflow: hidden;
+        animation: rise 500ms ease-out;
+      }
+
+      .header {
+        padding: 22px;
+        background: linear-gradient(120deg, #fef3c7, #dcfce7);
+        border-bottom: 1px solid #1f2a1f22;
+      }
+
+      .title {
+        margin: 0;
+        font-size: clamp(1.3rem, 1.1rem + 1vw, 2rem);
+      }
+
+      .sub {
+        margin: 8px 0 0;
+        opacity: 0.8;
+      }
+
+      .toolbar {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        padding: 16px 22px;
+      }
+
+      button {
+        border: 0;
+        border-radius: 999px;
+        padding: 10px 16px;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+        background: var(--accent);
+        color: #fff;
+        transition: transform 140ms ease, box-shadow 140ms ease;
+      }
+
+      button:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 18px #115e3b44;
+      }
+
+      button:disabled {
+        cursor: not-allowed;
+        opacity: 0.7;
+      }
+
+      .hint {
+        color: #3f4c3f;
+        font-size: 0.95rem;
+      }
+
+      pre {
+        margin: 0;
+        padding: 22px;
+        min-height: 280px;
+        max-height: 60vh;
+        overflow: auto;
+        background: #101713;
+        color: #e7f7eb;
+        font-size: 0.9rem;
+        line-height: 1.45;
+      }
+
+      .status {
+        color: var(--accent-2);
+        font-weight: 700;
+      }
+
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(12px) scale(0.99);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <section class="header">
+        <h1 class="title">CleanKart Browser Runner</h1>
+        <p class="sub">Run all refactoring iterations and view output in-browser.</p>
+      </section>
+      <section class="toolbar">
+        <button id="runBtn">Run Iterations</button>
+        <span class="hint">Output includes Messy -> Refactor -> Strategy -> Observer/Builder</span>
+      </section>
+      <pre id="output">Click "Run Iterations" to start.</pre>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
